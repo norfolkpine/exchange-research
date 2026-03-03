@@ -1,0 +1,155 @@
+syntax = "proto3";
+package exchange;
+
+service ExchangeService {
+    rpc CreateAccount(CreateAccountRequest) returns (CreateAccountResponse);
+    rpc Deposit(DepositRequest) returns (DepositResponse);
+    rpc Withdraw(WithdrawRequest) returns (WithdrawResponse);
+    rpc GetBalances(GetBalancesRequest) returns (GetBalancesResponse);
+    rpc SubmitOrder(SubmitOrderRequest) returns (SubmitOrderResponse);
+    rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse);
+    rpc GetOrderBook(GetOrderBookRequest) returns (GetOrderBookResponse);
+    rpc GetTrades(GetTradesRequest) returns (GetTradesResponse);
+    rpc GetOrders(GetOrdersRequest) returns (GetOrdersResponse);
+    rpc StreamTrades(StreamTradesRequest) returns (stream TradeEvent);
+    rpc StreamOrderBook(StreamOrderBookRequest) returns (stream OrderBookSnapshot);
+}
+
+message CreateAccountRequest {}
+
+message CreateAccountResponse {
+    uint64 account_id = 1;
+}
+
+message DepositRequest {
+    uint64 account_id = 1;
+    string asset = 2;
+    string amount = 3;
+}
+
+message DepositResponse {
+    string available = 1;
+}
+
+message WithdrawRequest {
+    uint64 account_id = 1;
+    string asset = 2;
+    string amount = 3;
+}
+
+message WithdrawResponse {
+    string available = 1;
+}
+
+message GetBalancesRequest {
+    uint64 account_id = 1;
+}
+
+message BalanceInfo {
+    string asset = 1;
+    string available = 2;
+    string reserved = 3;
+}
+
+message GetBalancesResponse {
+    repeated BalanceInfo balances = 1;
+}
+
+message SubmitOrderRequest {
+    uint64 account_id = 1;
+    string pair = 2;           // e.g. "BTC/USDT"
+    string side = 3;           // "buy" or "sell"
+    string order_type = 4;     // "limit" or "market"
+    string price = 5;          // required for limit
+    string quantity = 6;
+    string max_notional = 7;   // required for market buy
+}
+
+message TradeInfo {
+    uint64 trade_id = 1;
+    string price = 2;
+    string quantity = 3;
+    uint64 buy_order_id = 4;
+    uint64 sell_order_id = 5;
+}
+
+message SubmitOrderResponse {
+    uint64 order_id = 1;
+    string status = 2;
+    repeated TradeInfo trades = 3;
+}
+
+message CancelOrderRequest {
+    string pair = 1;
+    uint64 order_id = 2;
+}
+
+message CancelOrderResponse {
+    string status = 1;
+}
+
+message GetOrderBookRequest {
+    string pair = 1;
+}
+
+message PriceLevel {
+    string price = 1;
+    string quantity = 2;
+    uint32 order_count = 3;
+}
+
+message GetOrderBookResponse {
+    repeated PriceLevel bids = 1;
+    repeated PriceLevel asks = 2;
+    string spread = 3;
+}
+
+message GetTradesRequest {
+    string pair = 1;
+    uint32 limit = 2;
+}
+
+message GetTradesResponse {
+    repeated TradeInfo trades = 1;
+}
+
+message StreamTradesRequest {
+    string pair = 1;
+}
+
+message TradeEvent {
+    TradeInfo trade = 1;
+}
+
+message StreamOrderBookRequest {
+    string pair = 1;
+}
+
+message OrderBookSnapshot {
+    repeated PriceLevel bids = 1;
+    repeated PriceLevel asks = 2;
+    string spread = 3;
+}
+
+message GetOrdersRequest {
+    uint64 account_id = 1;
+    string pair = 2;        // optional filter
+    string status = 3;      // optional: "open", "filled", "cancelled", "all"
+    uint32 limit = 4;
+}
+
+message OrderInfo {
+    uint64 order_id = 1;
+    string pair = 2;
+    string side = 3;
+    string order_type = 4;
+    string price = 5;
+    string quantity = 6;
+    string filled_quantity = 7;
+    string status = 8;
+    uint64 timestamp = 9;
+}
+
+message GetOrdersResponse {
+    repeated OrderInfo orders = 1;
+}

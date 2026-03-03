@@ -1,0 +1,36 @@
+[workspace]
+members = [
+    "crates/types",
+    "crates/orderbook",
+    "crates/matching",
+    "crates/risk",
+    "crates/settlement",
+    "crates/storage",
+    "crates/exchange",
+    "crates/gateway",
+    "crates/pg-storage",
+]
+resolver = "3"
+
+[package]
+name = "exchange"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = ["grpc"]
+grpc = ["dep:exchange-gateway", "dep:tonic", "dep:tokio"]
+postgres = ["dep:exchange-pg-storage"]
+
+[dependencies]
+exchange-types = { path = "crates/types" }
+exchange-orderbook = { path = "crates/orderbook" }
+exchange-matching = { path = "crates/matching" }
+exchange-risk = { path = "crates/risk" }
+exchange-settlement = { path = "crates/settlement" }
+exchange-storage = { path = "crates/storage" }
+exchange-core = { path = "crates/exchange" }
+exchange-gateway = { path = "crates/gateway", optional = true }
+exchange-pg-storage = { path = "crates/pg-storage", optional = true }
+tokio = { version = "1", features = ["full"], optional = true }
+tonic = { version = "0.12", optional = true }

@@ -1,0 +1,12 @@
+[package]
+name = "exchange-matching"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+exchange-types = { path = "../types" }
+exchange-orderbook = { path = "../orderbook" }
+rust_decimal = "1"
+
+[dev-dependencies]
+rust_decimal_macros = "1"

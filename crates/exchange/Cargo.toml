@@ -1,0 +1,19 @@
+[package]
+name = "exchange-core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+exchange-types = { path = "../types" }
+exchange-orderbook = { path = "../orderbook" }
+exchange-matching = { path = "../matching" }
+exchange-risk = { path = "../risk" }
+exchange-settlement = { path = "../settlement" }
+exchange-storage = { path = "../storage" }
+rust_decimal = "1"
+tokio = { version = "1", features = ["sync", "rt", "macros"] }
+tracing = "0.1"
+
+[dev-dependencies]
+rust_decimal_macros = "1"
+tokio = { version = "1", features = ["full"] }
